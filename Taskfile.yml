@@ -1,0 +1,45 @@
+version: "3"
+
+tasks:
+  default:
+    desc: "Start the application in detached mode"
+    cmds:
+      - task: up
+    silent: true
+
+  up:
+    desc: "Start the application in detached mode"
+    cmds:
+      - docker compose -f .docker/compose.yml up -d --remove-orphans
+    silent: true
+
+  start:
+    desc: "Start the application"
+    cmds:
+      - docker compose -f .docker/compose.yml start
+    silent: true
+
+  stop:
+    desc: "Stop the application"
+    cmds:
+      - docker compose -f .docker/compose.yml stop
+    silent: true
+
+  down:
+    desc: "Stop and remove the application containers"
+    cmds:
+      - docker compose -f .docker/compose.yml down --remove-orphans
+    silent: true
+
+  logs:
+    desc: "View the application logs"
+    cmds:
+      - docker compose -f .docker/compose.yml logs -f
+    silent: true
+    ignore_error: true
+
+  erase:
+    desc: "Stop and remove the application containers, volumes, and images"
+    cmds:
+      - docker compose -f .docker/compose.yml down --volumes --rmi all --remove-orphans
+    silent: true
